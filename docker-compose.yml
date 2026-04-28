@@ -1,0 +1,18 @@
+# Spins up Qdrant locally.
+# Start with:   docker compose up -d
+# Stop with:    docker compose down
+# Web UI:       http://localhost:6333/dashboard
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: agentic-rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # REST API (used by qdrant-client by default)
+      - "6334:6334"   # gRPC API (faster; optional)
+    volumes:
+      - ./qdrant_storage:/qdrant/storage   # persists vectors across restarts
+    environment:
+      # Optional: tighten if you want. Defaults are fine for local dev.
+      QDRANT__LOG_LEVEL: INFO
