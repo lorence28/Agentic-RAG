@@ -2,6 +2,8 @@
 
 A local, private Retrieval-Augmented Generation system.
 
+![Agentic RAG screenshot](screenshot.png)
+
 - **LLM:** Ollama (any local model — llama3.1, mistral, qwen2.5, …)
 - **Vector DB:** Qdrant (in Docker)
 - **Embeddings:** Ollama `nomic-embed-text`
@@ -143,7 +145,10 @@ All knobs live in `.env`:
   ingest_docs.py --reset`) and re-ingest.
 - `CHUNK_SIZE` / `CHUNK_OVERLAP` — bigger chunks = more context per
   retrieval but fewer distinct passages.
-- `TOP_K` — how many chunks to feed the LLM. 4 is a good default.
+- `TOP_K` — how many chunks to feed the LLM after deduplication.
+  6 is a good default; lower for terse answers, higher for broad
+  synthesis questions. Retrieval pulls `TOP_K * 3` candidates and
+  drops near-duplicates from the same source.
 
 ---
 
